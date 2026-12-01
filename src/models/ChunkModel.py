@@ -31,7 +31,7 @@ class ChunkModel(BaseDataModel):
         for i in range(0,len(chunks),batch_size):
             batch= chunks[i:i+batch_size]
 
-            operations = [
+            operations = [ 
                 InsertOne(chunk.dict(by_alias=True,exclude_unset=True))
                 for chunk in batch
             ]
@@ -42,7 +42,7 @@ class ChunkModel(BaseDataModel):
 
     async def delete_chunks_by_project_id(self,project_id:ObjectId):
         result = await self.collection.delete_many({
-            "chunk_project_id":project_id
+            "chunk_project_id":project.id
         })
 
         return result.deleted_count

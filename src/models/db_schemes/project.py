@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, validator, ConfigDict
 from typing import Optional
-from bson import ObjectId
+from bson.objectid import ObjectId
 
 class Project(BaseModel):
     model_config = ConfigDict(
