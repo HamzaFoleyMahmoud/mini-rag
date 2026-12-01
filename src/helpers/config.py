@@ -1,4 +1,11 @@
-from pydantic_settings import BaseSettings,SettingsConfigDict
+import os
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ENV_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    ".env",
+)
+
 
 class Settings(BaseSettings):
     APP_NAME: str 
@@ -8,9 +15,11 @@ class Settings(BaseSettings):
     FILE_ALLOWED_EXTENSIONS: list[str] 
     FILE_MAX_SIZE_MB: int
     FILE_DEFAULT_CHUNK_SIZE: int
+    MONGODB_URL: str
+    MONGODB_DATABASE: str
 
     class Config(SettingsConfigDict):
-        env_file = ".env"
+        env_file = _ENV_FILE
 
 def get_settings() -> Settings:
     return Settings()
