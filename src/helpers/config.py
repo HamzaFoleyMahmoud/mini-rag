@@ -19,8 +19,12 @@ class Settings(BaseSettings):
     FILE_ALLOWED_EXTENSIONS: list[str] 
     FILE_MAX_SIZE_MB: int
     FILE_DEFAULT_CHUNK_SIZE: int
-    MONGODB_URL: str
+    MONGODB_URL: str 
     MONGODB_DATABASE: str
+
+    VECTOR_DB_BACKEND :str
+    VECTOR_DB_PATH  :str
+    VECTOR_DB_DISTANSE_METHOD : str = None
 
     class Config(SettingsConfigDict):
         env_file = _ENV_FILE
