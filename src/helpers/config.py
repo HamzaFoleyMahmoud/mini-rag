@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     APP_NAME: str 
     APP_VERSION: str
     OPENAI_API_KEY: str
+    SOVEREIGN_API_KEY: str = ""
+    SOVEREIGN_API_URL: str = "https://backend.sovereigneg.com/v1"
+    GEMINI_API_KEY: str = ""
+    GEMINI_API_URL: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
     FILE_ALLOWED_EXTENSIONS: list[str] 
     FILE_MAX_SIZE_MB: int
