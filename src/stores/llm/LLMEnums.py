@@ -26,8 +26,8 @@ class CoHereEnums(Enum):
     USER ="USER"
     ASSISTANT ="CHATBOT"
 
-    Documnet = "search-document"
-    Query = "search-query"
+    Document = "search_document"
+    Query = "search_query"
 
 class DocumentTypeEnums(Enum):
    DOCUMENT = "document"

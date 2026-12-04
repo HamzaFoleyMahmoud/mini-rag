@@ -7,8 +7,8 @@ class VectorDBProviderFactory:
         self.config=config
         self.base_controller = BaseController()
 
-    def create(self,provider:str):
-        if provider == VectorDBEnums.QDRANT.value:
+    def create(self, provider: str):
+        if (provider or "").lower() == VectorDBEnums.QDRANT.value.lower():
             db_path = self.base_controller.get_database_path(db_name=self.config.VECTOR_DB_PATH)
             return QdrantDBProvider(
                 db_path=db_path,
