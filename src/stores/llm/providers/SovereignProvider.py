@@ -25,11 +25,13 @@ class SovereignProvider(LLMInterface):
         self.generation_model_id = None
         self.embedding_model_id = None
         self.embedding_size = None
+        self.enums = SovereignEnums
 
         self.client = OpenAI(
             api_key=self.api_key,
             base_url=self.api_url,
         )
+        self.enums = SovereignEnums
         self.logger = logging.getLogger(__name__)
 
     def set_generation_model(self, model_id: str):

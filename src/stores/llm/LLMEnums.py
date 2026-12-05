@@ -5,6 +5,7 @@ class LLMEnums(Enum):
     COHERE = "COHERE"
     SOVEREIGN = "SOVEREIGN"
     GEMINI = "GEMINI"
+    OPENCODE = "OPENCODE"
 
 class OpenAIEnums(Enum):
     SYSTEM ="system"
@@ -17,6 +18,11 @@ class SovereignEnums(Enum):
     ASSISTANT = "assistant"
 
 class GeminiEnums(Enum):
+    SYSTEM = "system"
+    USER = "user"
+    ASSISTANT = "assistant"
+
+class OpenCodeEnums(Enum):
     SYSTEM = "system"
     USER = "user"
     ASSISTANT = "assistant"

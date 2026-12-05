@@ -2,6 +2,9 @@ from ..VectorDBInterface import VectorDBInterface
 from ..VectorDBEnums import VectorDBEnums
 from qdrant_client import QdrantClient,models
 import logging
+import uuid
+from models.db_schemes import RetrieveDocument
+
 
 class QdrantDBProvider(VectorDBInterface):
     def __init__(self,db_path:str ,distance_method:str):
@@ -17,6 +20,8 @@ class QdrantDBProvider(VectorDBInterface):
             self.distance_method = models.Distance.DOT
 
         self.logger = logging.getLogger(__name__)
+        
+        
         
 
     def connect(self):
@@ -126,17 +131,27 @@ class QdrantDBProvider(VectorDBInterface):
         return True
 
     def search_by_vector(self, collection_name, vector, limit=5):
-        if hasattr(self.client, "search"):
-            return self.client.search(
-                collection_name=collection_name,
-                query_vector=vector,
-                limit=limit,
-            )
-        return self.client.query_points(
+        response = self.client.query_points(
             collection_name=collection_name,
             query=vector,
             limit=limit,
-        ).points
+        )
+        results = response.points if response else []
+
+        if not results or len(results) == 0:
+            return None
+
+        return [
+            RetrieveDocument(
+                score=result.score,
+                text=result.payload["text"],
+            )
+            for result in results
+        ]
+
+
+
+
         
 
 

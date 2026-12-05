@@ -1,5 +1,5 @@
 from .LLMEnums import LLMEnums
-from .providers import OpenAIProvider, CoHereProvider, SovereignProvider, GeminiProvider
+from .providers import OpenAIProvider, CoHereProvider, SovereignProvider, GeminiProvider, OpenCodeProvider
 
 
 class LLMProviderFactory:
@@ -35,6 +35,12 @@ class LLMProviderFactory:
             return GeminiProvider(
                 api_key=self.config.GEMINI_API_KEY,
                 api_url=self.config.GEMINI_API_URL,
+                **common_kwargs,
+            )
+        if provider_name == LLMEnums.OPENCODE.value:
+            return OpenCodeProvider(
+                api_key=self.config.OPENCODE_API_KEY,
+                api_url=self.config.OPENCODE_API_URL,
                 **common_kwargs,
             )
 

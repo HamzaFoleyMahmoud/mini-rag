@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     SOVEREIGN_API_URL: str = "https://backend.sovereigneg.com/v1"
     GEMINI_API_KEY: str = ""
     GEMINI_API_URL: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    OPENCODE_API_KEY: str = ""
+    OPENCODE_API_URL: str = "https://opencode.ai/zen/v1"
 
     GENERATION_BACKEND: str = "OPENAI"
     EMBEDDING_BACKEND: str = "COHERE"
@@ -38,6 +40,9 @@ class Settings(BaseSettings):
     VECTOR_DB_BACKEND: str = "QDRANT"
     VECTOR_DB_PATH: str = "qdrant_db"
     VECTOR_DB_DISTANSE_METHOD: Optional[str] = None
+
+    DEFAULT_LANG:str = "en"
+    PRIMARY_LANG:str="en"
 
     model_config = SettingsConfigDict(
         env_file=_ENV_FILE,
